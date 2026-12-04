@@ -8,8 +8,8 @@ export default function About() {
         <div className="relative min-h-screen bg-[#FFF1C7]">
             <Header position="top" color="dark" />
             <main className="relative mx-auto max-w-[90rem] px-4 pb-12 pt-24 text-black sm:px-6 sm:pb-16 sm:pt-32 lg:px-8 lg:pb-24 xl:px-[5.375rem] xl:pt-40">
-                <section className="min-w-0 lg:w-[95%]">
-                    <div className="min-w-0 max-w-[45rem]">
+                <section className="relative min-w-0 w-full xl:min-h-[34.25rem]">
+                    <div className="min-w-0 max-w-[45rem] xl:max-w-none">
                         <h1 className="main-heading lowercase">about</h1>
                         <h2 className="about-contact mt-3">
                             contact us: splittingrabbits@gmail.com
@@ -21,8 +21,8 @@ export default function About() {
                             height={149}
                             className="mt-6 h-auto w-full max-w-[45rem] xl:mt-4"
                         />
-                        <div className="mt-4 flow-root max-w-[45rem] xl:-mt-4">
-                            <div className="relative float-right mb-4 ml-4 aspect-[323/548] w-[34%] max-w-[8rem] overflow-hidden bg-[#e7e7e7] lg:w-[32%] lg:max-w-[14rem]">
+                        <div className="mt-4 flow-root max-w-[45rem] xl:-mt-4 xl:w-[47.5rem] xl:max-w-none">
+                            <div className="relative float-right mb-4 ml-4 aspect-[323/548] w-[34%] max-w-[8rem] overflow-hidden bg-[#e7e7e7] lg:w-[32%] lg:max-w-[14rem] xl:absolute xl:left-[69.4%] xl:top-0 xl:mb-0 xl:ml-0 xl:w-[20.1875rem] xl:max-w-none">
                                 <Image
                                     src="/photos/about_portrait.jpg"
                                     alt="Portrait of Jordan Storm"
