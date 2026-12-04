@@ -136,7 +136,7 @@ export function Navbar({ color }: NavbarProps) {
                     height={1440}
                     className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-auto w-[min(55vw,16rem)] -translate-x-1/2"
                 />
-                <div className="relative z-10 flex flex-col items-center gap-10 px-4 sm:gap-12">
+                <div className="relative z-10 flex -translate-y-4 flex-col items-center gap-10 px-4 sm:gap-12">
                     {links.map(({ label, href }) => {
                         const isActive = pathname === href;
 

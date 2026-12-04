@@ -231,56 +231,60 @@ export default function Home() {
                         aria-label="Literature"
                         className="group absolute left-[6%] top-[24%] z-10 w-[22%] lg:left-[7.08%] lg:top-[13.49%] lg:w-[21.53%]"
                     >
-                        <Image
-                            src="/photos/Purple_Sky.jpg"
-                            alt="Purple Sky Photo"
-                            width={310}
-                            height={619}
-                            sizes="(min-width: 90rem) 19.375rem, 21.53vw"
-                            className="h-auto w-full object-cover transition-transform group-hover:scale-[1.02]"
-                        />
+                        <div className="relative aspect-[4/3] w-full overflow-hidden">
+                            <Image
+                                src="/photos/Purple_Sky.jpg"
+                                alt="Purple Sky Photo"
+                                fill
+                                sizes="(min-width: 90rem) 19.375rem, 21.53vw"
+                                className="object-cover transition-transform group-hover:scale-[1.02]"
+                            />
+                        </div>
                     </Link>
                     <Link
                         href="/filmography"
                         aria-label="Filmography"
-                        className="group absolute left-[25%] top-[10%] z-20 w-[62%] lg:left-[22.29%] lg:top-[7.61%] lg:w-[61.74%]"
+                        className="group absolute left-[25%] top-[10%] z-20 w-[62%] lg:left-[25%] lg:top-[7.61%] lg:w-[43%]"
                     >
-                        <Image
-                            src="/photos/Couches.jpg"
-                            alt="Photo of three green couches"
-                            width={889}
-                            height={334}
-                            sizes="(min-width: 90rem) 55.5625rem, 61.74vw"
-                            className="h-auto w-full object-cover transition-transform group-hover:scale-[1.02]"
-                        />
+                        <div className="relative aspect-[4/3] w-full overflow-hidden">
+                            <Image
+                                src="/photos/Couches.jpg"
+                                alt="Photo of three green couches"
+                                fill
+                                sizes="(min-width: 90rem) 55.5625rem, 61.74vw"
+                                className="object-cover transition-transform group-hover:scale-[1.02]"
+                            />
+                        </div>
                     </Link>
                     <Link
                         href="/gallery"
                         aria-label="Gallery"
                         className="group absolute left-[62%] top-[43%] z-40 w-[31%] lg:left-[54.03%] lg:top-[44.12%] lg:w-[38.54%]"
                     >
-                        <Image
-                            src="/photos/Ocean.jpg"
-                            alt="Photo of two people near the ocean"
-                            width={555}
-                            height={416}
-                            sizes="(min-width: 90rem) 34.6875rem, 38.54vw"
-                            className="h-auto w-full object-cover transition-transform group-hover:scale-[1.02]"
-                        />
+                        <div className="relative aspect-[4/3] w-full overflow-hidden">
+                            <Image
+                                src="/photos/Ocean.jpg"
+                                alt="Photo of two people near the ocean"
+                                fill
+                                sizes="(min-width: 90rem) 34.6875rem, 38.54vw"
+                                className="object-cover transition-transform group-hover:scale-[1.02]"
+                            />
+                        </div>
                     </Link>
                     <Link
                         href="/about"
                         aria-label="About"
                         className="group absolute left-[35%] top-[52%] z-30 w-[29%] lg:left-[38.06%] lg:top-[67.05%] lg:w-[26.25%]"
                     >
-                        <Image
-                            src="/photos/Cross_Necklace.jpg"
-                            alt="Photo of a person with red hair wearing a cross necklace"
-                            width={378}
-                            height={284}
-                            sizes="(min-width: 90rem) 23.625rem, 26.25vw"
-                            className="h-auto w-full object-cover transition-transform group-hover:scale-[1.02]"
-                        />
+                        <div className="relative aspect-[4/3] w-full overflow-hidden">
+                            <Image
+                                src="/photos/Cross_Necklace.jpg"
+                                alt="Photo of a person with red hair wearing a cross necklace"
+                                fill
+                                sizes="(min-width: 90rem) 23.625rem, 26.25vw"
+                                className="object-cover transition-transform group-hover:scale-[1.02]"
+                            />
+                        </div>
                     </Link>
                     <ClusterLabel
                         href="/filmography"
@@ -309,7 +313,7 @@ export default function Home() {
                         width={185}
                         height={59}
                         sizes="(min-width: 64rem) 29.5vw, 30vw"
-                        className="absolute left-[8%] top-[47%] z-50 w-[30%] lg:left-[8.54%] lg:top-[58.57%] lg:w-[29.51%]"
+                        className="absolute left-[8%] top-[47%] z-50 w-[30%] lg:left-[8.54%] lg:top-[28%] lg:w-[29.51%]"
                         desktopHeight="lg:h-[6.875vw] 2xl:h-[6.1875rem]"
                     />
                     <ClusterLabel

@@ -8,11 +8,9 @@ export default function About() {
         <div className="relative min-h-screen bg-[#FFF1C7]">
             <Header position="top" color="dark" />
             <main className="relative mx-auto max-w-[90rem] px-4 pb-12 pt-24 text-black sm:px-6 sm:pb-16 sm:pt-32 lg:px-8 lg:pb-24 xl:px-[5.375rem] xl:pt-40">
-                <section className="grid min-w-0 items-start gap-8 lg:w-[95%] lg:grid-cols-[minmax(0,2.56fr)_minmax(16rem,1fr)] lg:gap-12">
-                    <div className="min-w-0">
-                        <h1 className="main-heading lowercase">
-                            about
-                        </h1>
+                <section className="min-w-0 lg:w-[95%]">
+                    <div className="min-w-0 max-w-[45rem]">
+                        <h1 className="main-heading lowercase">about</h1>
                         <h2 className="about-contact mt-3">
                             contact us: splittingrabbits@gmail.com
                         </h2>
@@ -23,17 +21,17 @@ export default function About() {
                             height={149}
                             className="mt-6 h-auto w-full max-w-[45rem] xl:mt-4"
                         />
-                        <div className="mt-4 max-w-[45rem] xl:-mt-4">
-                            <AboutText className="flow-root max-w-[45rem]">
-                                <div className="relative float-right mb-4 ml-4 aspect-[323/548] w-[34%] max-w-[8rem] overflow-hidden bg-[#e7e7e7] lg:hidden">
-                                    <Image
-                                        src="/photos/about_portrait.jpg"
-                                        alt="Portrait of Jordan Storm"
-                                        fill
-                                        sizes="(max-width: 640px) 34vw, 8rem"
-                                        className="object-cover scale-120"
-                                    />
-                                </div>
+                        <div className="mt-4 flow-root max-w-[45rem] xl:-mt-4">
+                            <div className="relative float-right mb-4 ml-4 aspect-[323/548] w-[34%] max-w-[8rem] overflow-hidden bg-[#e7e7e7] lg:w-[32%] lg:max-w-[14rem]">
+                                <Image
+                                    src="/photos/about_portrait.jpg"
+                                    alt="Portrait of Jordan Storm"
+                                    fill
+                                    sizes="(max-width: 640px) 34vw, (min-width: 1024px) 14rem, 8rem"
+                                    className="object-cover scale-120"
+                                />
+                            </div>
+                            <AboutText>
                                 <p>
                                     Jordan Storm founded Splitting Rabbits
                                     in 2024 and currently works as a poet,
@@ -52,15 +50,6 @@ export default function About() {
                                 </p>
                             </AboutText>
                         </div>
-                    </div>
-                    <div className="relative hidden aspect-[3/4] min-h-0 w-full max-w-[20rem] justify-self-center overflow-hidden bg-[#e7e7e7] lg:block lg:aspect-[323/548] lg:max-w-none">
-                        <Image
-                            src="/photos/about_portrait.jpg"
-                            alt="Portrait of Jordan Storm"
-                            fill
-                            sizes="(min-width: 1024px) 25vw, 100vw"
-                            className="object-cover scale-120"
-                        />
                     </div>
                 </section>
 
@@ -169,16 +158,16 @@ export default function About() {
                 </section>
 
                 <section className="mx-auto mt-12 flex max-w-4xl flex-col items-center gap-6 sm:mt-16 md:gap-10">
-                    <div className="relative aspect-square min-h-0 w-full max-w-[19.4375rem] overflow-hidden bg-[#e7e7e7]">
+                    <div className="relative aspect-square min-h-0 w-full max-w-[18.5rem] overflow-hidden bg-[#e7e7e7]">
                         <Image
                             src="/photos/purses.png"
                             alt="Collection of purses"
                             fill
-                            sizes="(min-width: 1280px) 19.4375rem, 100vw"
+                            sizes="(min-width: 1280px) 18.5rem, 100vw"
                             className="object-cover"
                         />
                     </div>
-                    <AboutText className="w-full max-w-[19.4375rem] space-y-5">
+                    <AboutText className="w-full max-w-[18.5rem] space-y-5">
                         <p>
                             i&apos;ve become a{" "}
                             <span className="text-[#69B3E7]">stranger</span> in
