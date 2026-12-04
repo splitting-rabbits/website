@@ -25,7 +25,7 @@ export function Footer({ position = "static" }: FooterProps) {
                     />
                 </div>
 
-                <div className="hidden min-w-0 flex-col md:flex xl:ml-6 xl:w-[29.625rem] xl:shrink-0">
+                <div className="hidden min-w-0 flex-col xl:ml-6 xl:flex xl:w-[29.625rem] xl:shrink-0">
                     <div className="break-all text-[20px] leading-6 text-black md:text-lg lg:text-xl xl:whitespace-nowrap xl:text-4xl xl:leading-11">
                         splittingrabbits@gmail.com
                     </div>

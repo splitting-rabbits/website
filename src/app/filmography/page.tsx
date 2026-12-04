@@ -22,7 +22,7 @@ export default function Filmography() {
                         Inspired by romance and contemporary culture (always alongside an alternative soundtrack), the complete filmography of Splitting Rabbits offers a range of aesthetically driven vignettes.
                     </p>
                 </div>
-                <div className="relative z-10 mx-auto mt-10 grid w-full max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:mt-12 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="relative z-10 mx-auto mt-10 grid w-full max-w-6xl grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 sm:gap-8 lg:mt-12 lg:grid-cols-3">
                     <a className="poster-card" href="https://youtu.be/zWJKj8zuGFE">
                         <Image
                             className="poster-card-media"
@@ -158,7 +158,26 @@ export default function Filmography() {
                         <p className="poster-card-description">It&apos;s calling me again.</p>
                     </a>
                 </div>
-
+                <section
+                    className="relative z-10 mx-auto mt-12 w-full max-w-6xl"
+                    aria-labelledby="read-more-heading"
+                >
+                    <h2 id="read-more-heading" className="main-heading lowercase">
+                        read more
+                    </h2>
+                    <p className="mt-2 font-helonik text-[clamp(1.25rem,2.5vw,2.25rem)] font-bold leading-tight">
+                        explore the creative process and alternative posters for
+                        select works
+                    </p>
+                    <div className="mt-6 space-y-3 text-lg leading-relaxed sm:text-xl">
+                        <p>
+                            Into <em>You Can Take It With You</em> ⮞
+                        </p>
+                        <p>
+                            Into <em>Heart Spark Dollar Sign</em> ⮞
+                        </p>
+                    </div>
+                </section>
             </main>
             <Footer position="bottom" />
         </div>
