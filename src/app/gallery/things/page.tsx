@@ -39,14 +39,14 @@ export default function Things() {
                     {featuredPhotos.map(([src, alt]) => (
                         <div
                             key={src}
-                            className="relative aspect-[4/3] min-w-0 overflow-hidden"
+                            className="group relative aspect-[4/3] min-w-0 overflow-hidden"
                         >
                             <Image
                                 src={`/photos/things/${src}`}
                                 alt={alt}
                                 fill
                                 sizes="(max-width: 640px) 100vw, 50vw"
-                                className="object-cover"
+                                className="object-cover transition-transform group-hover:scale-[1.02]"
                             />
                         </div>
                     ))}
@@ -55,14 +55,14 @@ export default function Things() {
                     {photos.map(([src, alt]) => (
                         <div
                             key={src}
-                            className="relative aspect-[4/3] min-w-0 overflow-hidden"
+                            className="group relative aspect-[4/3] min-w-0 overflow-hidden"
                         >
                             <Image
                                 src={`/photos/things/${src}`}
                                 alt={`Things collection image ${alt}`}
                                 fill
                                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                className="object-cover"
+                                className="object-cover transition-transform group-hover:scale-[1.02]"
                             />
                         </div>
                     ))}

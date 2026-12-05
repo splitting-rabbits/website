@@ -5,6 +5,25 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
   },
+  async redirects() {
+    return [
+      {
+        source: "/images/people",
+        destination: "/gallery/people",
+        permanent: true,
+      },
+      {
+        source: "/images/places",
+        destination: "/gallery/places",
+        permanent: true,
+      },
+      {
+        source: "/images/things",
+        destination: "/gallery/things",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
