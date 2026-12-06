@@ -13,5 +13,20 @@ export default defineConfig({
     plugins: [structureTool()],
     schema: {
         types: [literaturePiece, literatureSection],
+        templates: (previous) => [
+            ...previous.filter((template) => template.id !== "literaturePiece"),
+            {
+                id: "poetry",
+                title: "Poem",
+                schemaType: "literaturePiece",
+                value: { category: "poetry", layout: "poemText" },
+            },
+            {
+                id: "article",
+                title: "Article",
+                schemaType: "literaturePiece",
+                value: { category: "articles", layout: "article" },
+            },
+        ],
     },
 });

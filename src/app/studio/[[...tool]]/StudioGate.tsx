@@ -64,6 +64,10 @@ export default function StudioGate({ isConfigured }: { isConfigured: boolean }) 
                         No literature entries have been added yet. The Studio will start
                         empty, with guided templates for poems and articles.
                     </p>
+                    <p className="mt-3 text-sm leading-relaxed text-black">
+                        Published writing needs public read access for the website. Do not
+                        add a Sanity API token to a <code>NEXT_PUBLIC_</code> variable.
+                    </p>
                 </section>
             </main>
         );

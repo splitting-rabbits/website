@@ -3,14 +3,13 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 const categoryTitles: Record<string, string> = {
     poetry: "Poetry",
     articles: "Articles",
-    magazines: "Magazines",
 };
 
 const layoutTitles: Record<string, string> = {
     poemText: "Text-only poem",
     poemArtwork: "Poem with artwork",
     poemPhoto: "Poem with a photo",
-    article: "Article or magazine",
+    article: "Article with sections and images",
 };
 
 const richTextBlock = defineArrayMember({
@@ -184,7 +183,6 @@ export const literaturePiece = defineType({
                 list: [
                     { title: "Poetry", value: "poetry" },
                     { title: "Articles", value: "articles" },
-                    { title: "Magazines", value: "magazines" },
                 ],
                 layout: "radio",
             },
@@ -201,7 +199,7 @@ export const literaturePiece = defineType({
                     { title: "Poem - text only", value: "poemText" },
                     { title: "Poem - artwork with text", value: "poemArtwork" },
                     { title: "Poem - photo with text", value: "poemPhoto" },
-                    { title: "Article or magazine - sections and images", value: "article" },
+                    { title: "Article with sections and images", value: "article" },
                 ],
                 layout: "radio",
             },
@@ -226,6 +224,48 @@ export const literaturePiece = defineType({
             initialValue: "butter",
             validation: (rule) => rule.required(),
         }),
+        defineField({
+            name: "headerBackground",
+            title: "Article header background",
+            type: "string",
+            group: "design",
+            description: "Choose a color for the title area. An optional image can be added below.",
+            options: {
+                list: [
+                    { title: "Butter yellow", value: "butter" },
+                    { title: "Soft peach", value: "peach" },
+                    { title: "Fresh green", value: "lime" },
+                    { title: "Soft white", value: "paper" },
+                    { title: "Blush pink", value: "blush" },
+                    { title: "Blue", value: "blue" },
+                    { title: "Orange", value: "orange" },
+                ],
+                layout: "radio",
+            },
+            initialValue: "butter",
+            hidden: ({ document }) => document?.layout !== "article",
+        }),
+        defineField({
+            name: "headerTextColor",
+            title: "Article header text color",
+            type: "string",
+            group: "design",
+            options: {
+                list: [
+                    { title: "Black", value: "black" },
+                    { title: "White", value: "white" },
+                ],
+                layout: "radio",
+            },
+            initialValue: "black",
+            hidden: ({ document }) => document?.layout !== "article",
+        }),
+        imageField(
+            "headerImage",
+            "Article header image (optional)",
+            "design",
+            ["article"],
+        ),
         imageField(
             "artwork",
             "Artwork image",

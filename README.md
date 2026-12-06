@@ -1,35 +1,58 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Literature Studio
+## Literature and Sanity Studio
 
-The Sanity Studio is mounted at `/studio`. Create a **Literature piece** and
-choose its section and page style:
+The public Literature section reads published content from Sanity. It includes
+the Literature hub, Poetry and Articles lists, and individual pages at
+`/literature/poetry/[slug]` and `/literature/articles/[slug]`. New published
+poems and articles are added to the appropriate list automatically.
 
-- Text-only poem
-- Poem with artwork and optional words over the artwork
-- Poem with a photo and optional words over the photo
-- Article or magazine made from ordered text and image sections
+### Connect the Studio
 
-The page background choices match the Literature designs: butter yellow,
-peach, lime green, soft white, and blush pink. Image uploads include an
-accessibility description, and poem/artwork/photo styles require the content
-they need before publishing. Artwork and photo poems can also set the overlay
-words' alignment, position, and color. Article sections can be reordered and
-include their own text, image, caption, and image placement. New entries are
-not preloaded; the Studio starts empty.
+1. Sign in at [sanity.io/manage](https://www.sanity.io/manage) and create a
+   Sanity project. Create a dataset named `production` if the project does not
+   already have one.
+2. Copy `.env.example` to `.env.local` in the website project.
+3. In the Sanity project settings, copy the **Project ID** into
+   `NEXT_PUBLIC_SANITY_PROJECT_ID`. Keep
+   `NEXT_PUBLIC_SANITY_DATASET=production`.
+4. Add the website origins to the Sanity project's **API > CORS origins**:
+   `http://localhost:3000` for local work and the full deployed site origin
+   (for example, `https://www.example.com`) for the live site. Enable credential
+   access for the origins so the Studio can sign in.
+5. Restart the website (`npm run dev`) and open
+   [http://localhost:3000/studio](http://localhost:3000/studio). Sign in with
+   the Sanity account that has access to the project.
+6. Add the same two environment variables to the website's hosting provider
+   before deploying. Redeploy after changing hosting environment variables.
 
-To connect it to a Sanity project:
+The project ID and dataset are public configuration values. The public website
+reads published content from the dataset; the Sanity Studio requires an
+authenticated Sanity account to create and publish content. Do not put a
+Sanity API token in a `NEXT_PUBLIC_` variable. The website needs public read
+access to published content in its dataset; keep write access restricted to
+authenticated Studio users.
 
-1. Create a project at [sanity.io/manage](https://www.sanity.io/manage) and use
-   `production` as the dataset name.
-2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SANITY_PROJECT_ID`
-   to your project ID. Keep `NEXT_PUBLIC_SANITY_DATASET` set to `production`.
-3. Restart the Next.js app and open `/studio`.
-4. In the Sanity project settings, allow the local development origin and the
-   deployed site origin in the project's CORS settings.
+### Add and publish a poem or article
 
-The project ID and dataset are public configuration values. Do not put a Sanity
-API token in a `NEXT_PUBLIC_` variable.
+1. In `/studio`, choose **Create new** and select **Poem** or **Article**.
+   The choice preselects the right section and page style.
+2. Enter the title. In **Page address**, select **Generate** to create its URL.
+3. Add the writing:
+   - Poems: paste the poem into **Poem text**. For an image-based poem, choose
+     the artwork or photo page style and upload the image. Optional words over
+     the image can be set with line breaks, alignment, position, and color.
+   - Articles: add one or more **Article sections**. Type or paste text, add
+     optional images and captions, then drag sections to put them in order.
+4. Use **Design** to select the page background. Articles can also choose a
+   different header background color, text color, and optional header image.
+   Every uploaded image needs a short accessibility description.
+5. Select **Publish**. The piece appears on the public site under its category;
+   the Articles list and Literature hub update automatically (usually within a
+   minute).
+
+Unpublished drafts are not shown on the public website. The Studio can be
+opened by the client directly at `/studio` on the deployed website.
 
 ## Getting Started
 
