@@ -28,6 +28,8 @@ const overlayColors: Record<string, string> = {
     orange: "#F08A24",
 };
 
+const maxLiteratureImageWidth = 1150;
+
 const textComponents: PortableTextComponents = {
     block: {
         normal: ({ children }) => (
@@ -109,13 +111,18 @@ function SanityImage({
     className,
     sizes,
     loading,
+    width,
 }: {
     image: LiteratureImage;
     className?: string;
     sizes: string;
     loading?: "eager" | "lazy";
+    width?: number;
 }) {
-    const src = getSanityImageUrl(image, image.dimensions?.width ?? 1600);
+    const src = getSanityImageUrl(
+        image,
+        width ?? image.dimensions?.width ?? 1600,
+    );
     if (!src) return null;
 
     return (
@@ -130,6 +137,13 @@ function SanityImage({
     );
 }
 
+function getImageDisplayWidth(image: LiteratureImage) {
+    return Math.min(
+        image.dimensions?.width ?? maxLiteratureImageWidth,
+        maxLiteratureImageWidth,
+    );
+}
+
 function getImageAspectRatio(image: LiteratureImage | undefined) {
     return image?.dimensions
         ? `${image.dimensions.width} / ${image.dimensions.height}`
@@ -138,9 +152,14 @@ function getImageAspectRatio(image: LiteratureImage | undefined) {
 
 function ArticleSection({ section }: { section: LiteratureSection }) {
     const placement = section.imagePlacement ?? "above";
-    const imageUrl = section.image ? getSanityImageUrl(section.image, 1200) : undefined;
+    const imageUrl = section.image
+        ? getSanityImageUrl(section.image, getImageDisplayWidth(section.image))
+        : undefined;
     const image = imageUrl && section.image ? (
-        <figure className="min-w-0">
+        <figure
+            className="mx-auto min-w-0"
+            style={{ maxWidth: getImageDisplayWidth(section.image) }}
+        >
             <div
                 className="relative overflow-hidden"
                 style={{ aspectRatio: getImageAspectRatio(section.image) }}
@@ -201,7 +220,9 @@ function ArticleSection({ section }: { section: LiteratureSection }) {
 function PoemPage({ piece }: { piece: LiteraturePiece }) {
     const image =
         piece.layout === "poemArtwork" ? piece.artwork : piece.featureImage;
-    const imageUrl = image ? getSanityImageUrl(image) : undefined;
+    const imageUrl = image
+        ? getSanityImageUrl(image, getImageDisplayWidth(image))
+        : undefined;
     const overlayStyle = {
         color: getColor(overlayColors, piece.overlayTextColor, "#FFFFFF"),
         textAlign: piece.overlayAlignment ?? "center",
@@ -224,12 +245,16 @@ function PoemPage({ piece }: { piece: LiteraturePiece }) {
                 {imageUrl && image ? (
                     <figure
                         className="relative mx-auto mt-6 w-[calc(100%-3rem)] max-w-[1279px] overflow-hidden"
-                        style={{ aspectRatio: getImageAspectRatio(image) }}
+                        style={{
+                            aspectRatio: getImageAspectRatio(image),
+                            maxWidth: getImageDisplayWidth(image),
+                        }}
                     >
                         <SanityImage
                             image={image}
-                            sizes="(max-width: 1279px) calc(100vw - 3rem), 1279px"
+                            sizes={`(max-width: ${getImageDisplayWidth(image)}px) calc(100vw - 3rem), ${getImageDisplayWidth(image)}px`}
                             loading="eager"
+                            width={getImageDisplayWidth(image)}
                         />
                         {piece.overlayText ? (
                             <div
@@ -285,7 +310,7 @@ function ArticlePage({ piece }: { piece: LiteraturePiece }) {
         ? getSanityImageUrl(piece.headerImage, 1800)
         : undefined;
     const featureImageUrl = piece.featureImage
-        ? getSanityImageUrl(piece.featureImage, 1600)
+        ? getSanityImageUrl(piece.featureImage, getImageDisplayWidth(piece.featureImage))
         : undefined;
     const textColor = piece.headerTextColor === "white" ? "#FFFFFF" : "#000000";
 
@@ -326,11 +351,15 @@ function ArticlePage({ piece }: { piece: LiteraturePiece }) {
                 {featureImageUrl && piece.featureImage ? (
                     <figure
                         className="relative mx-auto mt-8 w-[calc(100%-3rem)] max-w-[1279px] overflow-hidden"
-                        style={{ aspectRatio: getImageAspectRatio(piece.featureImage) }}
+                        style={{
+                            aspectRatio: getImageAspectRatio(piece.featureImage),
+                            maxWidth: getImageDisplayWidth(piece.featureImage),
+                        }}
                     >
                         <SanityImage
                             image={piece.featureImage}
-                            sizes="(max-width: 1279px) calc(100vw - 3rem), 1279px"
+                            sizes={`(max-width: ${getImageDisplayWidth(piece.featureImage)}px) calc(100vw - 3rem), ${getImageDisplayWidth(piece.featureImage)}px`}
+                            width={getImageDisplayWidth(piece.featureImage)}
                         />
                     </figure>
                 ) : null}
