@@ -231,7 +231,7 @@ export default function Home() {
                         aria-label="Literature"
                         className="group absolute left-[6%] top-[24%] z-10 w-[22%] lg:left-[7.08%] lg:top-[13.49%] lg:w-[21.53%]"
                     >
-                        <div className="relative aspect-[4/3] w-full overflow-hidden">
+                        <div className="relative aspect-[310/619] w-full overflow-hidden">
                             <Image
                                 src="/photos/Purple_Sky.jpg"
                                 alt="Purple Sky Photo"
@@ -244,9 +244,9 @@ export default function Home() {
                     <Link
                         href="/filmography"
                         aria-label="Filmography"
-                        className="group absolute left-[25%] top-[10%] z-20 w-[62%] lg:left-[25%] lg:top-[7.61%] lg:w-[43%]"
+                        className="group absolute left-[25%] top-[10%] z-20 w-[62%] lg:left-[22.29%] lg:top-[7.61%] lg:w-[61.74%]"
                     >
-                        <div className="relative aspect-[4/3] w-full overflow-hidden">
+                        <div className="relative aspect-[889/334] w-full overflow-hidden">
                             <Image
                                 src="/photos/Couches.jpg"
                                 alt="Photo of three green couches"
@@ -313,7 +313,7 @@ export default function Home() {
                         width={185}
                         height={59}
                         sizes="(min-width: 64rem) 29.5vw, 30vw"
-                        className="absolute left-[8%] top-[47%] z-50 w-[30%] lg:left-[8.54%] lg:top-[28%] lg:w-[29.51%]"
+                        className="absolute left-[8%] top-[47%] z-50 w-[30%] lg:left-[8.54%] lg:top-[58.57%] lg:w-[29.51%]"
                         desktopHeight="lg:h-[6.875vw] 2xl:h-[6.1875rem]"
                     />
                     <ClusterLabel
