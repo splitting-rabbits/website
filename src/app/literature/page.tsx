@@ -12,6 +12,21 @@ function SectionHeading({ children }: { children: ReactNode }) {
     );
 }
 
+function ArrowIcon() {
+    return (
+        <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="ml-1 inline-block h-[0.8em] w-[0.8em] align-[-0.08em]"
+        >
+            <path
+                d="M1 5.5h8V2l6 6-6 6V10H1z"
+                fill="currentColor"
+            />
+        </svg>
+    );
+}
+
 export default async function Literature() {
     const pieces = await getLiteraturePieces();
     const poems = pieces.filter((piece) => piece.category === "poetry");
@@ -54,9 +69,7 @@ export default async function Literature() {
                                         className="italic transition-colors hover:text-[#174D79] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174D79]"
                                     >
                                         {poem.title}
-                                        <span className="ml-1 not-italic" aria-hidden="true">
-                                            ⮞
-                                        </span>
+                                        <ArrowIcon />
                                     </Link>
                                 </li>
                             ))}
@@ -76,9 +89,7 @@ export default async function Literature() {
                                             className="transition-colors hover:text-[#174D79] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174D79]"
                                         >
                                             Into <em>{article.title}</em>
-                                            <span className="ml-1" aria-hidden="true">
-                                                ⮞
-                                            </span>
+                                            <ArrowIcon />
                                         </Link>
                                     </li>
                                 ))}
@@ -106,9 +117,7 @@ export default async function Literature() {
                                     className="transition-colors hover:text-[#174D79] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174D79]"
                                 >
                                     <em>The Kettle</em> (Matchbox Magazine)
-                                    <span className="ml-1" aria-hidden="true">
-                                        ⮞
-                                    </span>
+                                    <ArrowIcon />
                                 </a>
                             </p>
                         </section>
