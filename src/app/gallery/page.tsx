@@ -41,7 +41,7 @@ export default function Gallery() {
 
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                         <Link
-                            href="/images/people"
+                            href="/gallery/people"
                             className="group min-w-0"
                         >
                             <div className="relative aspect-[4/3] overflow-hidden">
@@ -116,7 +116,7 @@ function CollectionItem({
 }) {
     return (
         <Link
-            href={`/images/${title.toLowerCase()}`}
+            href={`/gallery/${title.toLowerCase()}`}
             className="group min-w-0"
         >
             <div className="relative aspect-[4/3] overflow-hidden">
