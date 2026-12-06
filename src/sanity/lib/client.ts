@@ -1,5 +1,5 @@
 import { createClient, groq } from "next-sanity";
-import imageUrlBuilder from "@sanity/image-url";
+import { createImageUrlBuilder } from "@sanity/image-url";
 import type { LiteratureCategory, LiteratureImage, LiteraturePiece } from "./types";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
@@ -20,7 +20,7 @@ const sanityClient =
 
 const imageBuilder =
     projectId && dataset
-        ? imageUrlBuilder({
+        ? createImageUrlBuilder({
               projectId,
               dataset,
           })
@@ -47,9 +47,9 @@ const literatureFields = groq`
     theme,
     headerBackground,
     headerTextColor,
-    headerImage{_type, asset, alt, crop, hotspot},
-    artwork{_type, asset, alt, crop, hotspot},
-    featureImage{_type, asset, alt, crop, hotspot},
+    headerImage{_type, asset, alt, crop, hotspot, "dimensions": asset->metadata.dimensions{width, height}},
+    artwork{_type, asset, alt, crop, hotspot, "dimensions": asset->metadata.dimensions{width, height}},
+    featureImage{_type, asset, alt, crop, hotspot, "dimensions": asset->metadata.dimensions{width, height}},
     poemText,
     poemAlignment,
     overlayText,
@@ -60,7 +60,7 @@ const literatureFields = groq`
         _key,
         heading,
         text,
-        image{_type, asset, alt, crop, hotspot},
+        image{_type, asset, alt, crop, hotspot, "dimensions": asset->metadata.dimensions{width, height}},
         caption,
         imagePlacement
     }

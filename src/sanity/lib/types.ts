@@ -5,6 +5,10 @@ export type LiteratureCategory = "poetry" | "articles";
 
 export type LiteratureImage = SanityImageObject & {
     alt?: string;
+    dimensions?: {
+        width: number;
+        height: number;
+    };
 };
 
 export type LiteratureSection = {

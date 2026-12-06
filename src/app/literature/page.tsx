@@ -129,7 +129,7 @@ export default async function Literature() {
                             className="absolute left-[-34.67%] top-[0.04%] h-full w-[134.6%] max-w-none object-fill"
                         />
                     </div>
-                    <p className="max-w-[19.4375rem] text-base leading-[1.75] md:col-span-2 md:ml-[calc(33.33%+5.3125rem)] md:justify-self-start md:text-[20px]">
+                    <p className="max-w-[19.4375rem] text-base leading-[1.75] md:col-span-2 md:justify-start md:text-[20px]">
                         <span className="text-[#69B3E7]">Write</span> your most perfect piece of
                         poetry in a drawling theater history class, at the perfect, distressing
                         moment where if I do not regurgitate these words immediately, I would{" "}
