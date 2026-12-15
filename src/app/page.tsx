@@ -162,7 +162,7 @@ export default function Home() {
                         alt="Splitting Rabbits Logo Overlay"
                         width={654}
                         height={654}
-                        className="h-auto max-h-[65%] w-[min(82vw,42rem)] object-contain"
+                        className="-translate-y-20 h-auto max-h-[65%] w-[min(82vw,42rem)] object-contain"
                         priority
                     />
                 </div>
