@@ -14,16 +14,9 @@ function SectionHeading({ children }: { children: ReactNode }) {
 
 function ArrowIcon() {
     return (
-        <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            className="ml-1 inline-block h-[0.8em] w-[0.8em] align-[-0.08em]"
-        >
-            <path
-                d="M1 5.5h8V2l6 6-6 6V10H1z"
-                fill="currentColor"
-            />
-        </svg>
+        <span aria-hidden="true" className="ml-1">
+            ⇒
+        </span>
     );
 }
 

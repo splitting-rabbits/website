@@ -54,7 +54,7 @@ export default function Filmography() {
                             height={555}
                         />
                         <h3 className="poster-card-title">Clark&apos;s End, New York</h3>
-                        <p className="poster-card-description">Whole years refuse to stay where
+                        <p className="poster-card-description">Whole years refusing to stay where
                             we told them to (bad dog).</p>
                     </a>
                     <a className="poster-card" href="https://youtu.be/WhAz4rGPDnU">
@@ -171,10 +171,10 @@ export default function Filmography() {
                     </p>
                     <div className="mt-6 space-y-3 text-lg leading-relaxed sm:text-xl">
                         <p>
-                            Into <em>You Can Take It With You</em> ⮞
+                            Into <em>You Can Take It With You</em> ⇒
                         </p>
                         <p>
-                            Into <em>Heart Spark Dollar Sign</em> ⮞
+                            Into <em>Heart Spark Dollar Sign</em> ⇒
                         </p>
                     </div>
                 </section>
