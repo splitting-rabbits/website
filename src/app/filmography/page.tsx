@@ -13,7 +13,7 @@ export default function Filmography() {
                     aria-hidden="true"
                     width={575}
                     height={334}
-                    className="pointer-events-none absolute right-0 top-24 z-0 hidden h-auto w-[min(42vw,36rem)] opacity-80 lg:block"
+                    className="pointer-events-none absolute right-18 top-24 z-0 hidden h-auto w-[min(36vw,30rem)] opacity-80 lg:block"
                 />
                 <div className="relative z-10 mx-auto max-w-6xl">
                     <h1 className="main-heading">filmography</h1>
