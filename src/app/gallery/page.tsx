@@ -13,7 +13,7 @@ export default function Gallery() {
                 width={632}
                 height={1030}
                 aria-hidden="true"
-                className="pointer-events-none absolute right-0 top-[32rem] z-0 hidden h-auto w-[min(40vw,39.5rem)] opacity-60 sm:block"
+                className="pointer-events-none absolute right-[5rem] top-[5rem] z-0 hidden h-auto w-[min(40vw,39.5rem)] opacity-60 sm:block"
             />
             <main className="relative mx-auto w-full max-w-[90rem] px-4 pb-12 pt-24 text-black sm:px-6 sm:pb-16 sm:pt-32 lg:px-8 lg:pb-24 xl:px-[5.375rem] xl:pt-40">
                 <section className="relative xl:h-[min(48rem,calc(61.39vw-7.25rem))]">
