@@ -6,7 +6,7 @@ export default function Filmography() {
     return (
         <div className="relative min-h-screen">
             <Header position="top" color="dark" />
-            <main className="relative min-h-screen bg-[#FFF1C7] px-4 pt-24 pb-48 text-black sm:px-6 sm:pt-32 sm:pb-48 lg:px-8">
+            <main className="relative mx-auto min-h-screen max-w-[90rem] bg-[#FFF1C7] px-4 pt-24 pb-48 text-black sm:px-6 sm:pt-32 sm:pb-48 lg:px-8 xl:px-[5.375rem] xl:pt-40">
                 <Image
                     src="/elements/Bunny_Dots.svg"
                     alt=""
@@ -15,8 +15,8 @@ export default function Filmography() {
                     height={334}
                     className="pointer-events-none absolute right-26 top-24 z-0 hidden h-auto w-[min(36vw,30rem)] opacity-80 lg:block"
                 />
-                <div className="relative z-10 mx-auto max-w-6xl">
-                    <h1 className="main-heading">filmography</h1>
+                <div className="relative z-10">
+                    <h1 className="main-heading lowercase">filmography</h1>
                     <h2 className="sub-heading">narrative and experimental shorts</h2>
                     <p className="base-text mt-4" style={{ maxWidth: "34rem" }}>
                         Inspired by romance and contemporary culture (alongside an alternative soundtrack), the complete filmography of Splitting Rabbits offers a range of aesthetically driven vignettes.

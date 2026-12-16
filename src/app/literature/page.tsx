@@ -40,12 +40,11 @@ export default async function Literature() {
                         sizes="100vw"
                         className="object-cover"
                     />
-                    <h1
-                        id="literature-heading"
-                        className="absolute left-[clamp(1.5rem,5.625vw,5.0625rem)] top-[clamp(8.5rem,12.78vw,11.5rem)] font-helonik text-[clamp(2.5rem,4.45vw,4rem)] font-bold leading-tight tracking-[-0.02em]"
-                    >
-                        literature
-                    </h1>
+                    <div className="absolute inset-x-0 top-24 z-10 mx-auto w-full max-w-[90rem] px-4 sm:top-32 sm:px-6 lg:px-8 xl:top-40 xl:px-[5.375rem]">
+                        <h1 id="literature-heading" className="main-heading lowercase">
+                            literature
+                        </h1>
+                    </div>
                 </section>
 
                 <section
