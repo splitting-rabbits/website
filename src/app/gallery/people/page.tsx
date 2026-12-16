@@ -30,8 +30,7 @@ const photos: GalleryPhoto[] = [
         left: 351,
         top: 836,
         width: 558,
-        height: 419,
-        caption: "Sana, Clark’s End, New York",
+        height: 419
     },
     { src: "6-9.png", alt: "A foggy landscape", left: 0, top: 1255, width: 588, height: 441 },
     { src: "19-1.png", alt: "A green light glowing in the dark", left: 584, top: 1255, width: 662, height: 441 },
@@ -99,13 +98,13 @@ export default function People() {
                         </p>
                     </div>
                     <p className="mx-auto mt-8 min-h-[1.875rem] max-w-[37.4375rem] px-4 text-center font-sans text-[clamp(0.875rem,1.389vw,1.25rem)] leading-[1.5] text-[#69B3E7]">
-                        Whole years refuse to stay where we told them to (bad dog). August 2, 2022
+                        Signs and symbols of the fact that I lived alongside many others.
                     </p>
                 </section>
 
                 <section
                     aria-label="People collection photographs"
-                    className="mx-auto mt-9 w-[calc(100%-2rem)] max-w-[78rem] pb-10 sm:w-[calc(100%-3rem)] xl:pb-0"
+                    className="mx-auto mt-9 w-[calc(100%-2rem)] max-w-[78rem] pb-20 sm:w-[calc(100%-3rem)] sm:pb-24 xl:pb-20"
                 >
                     <div className="relative hidden w-full aspect-[78/180.25] xl:block">
                         {photos.map((photo) => (
