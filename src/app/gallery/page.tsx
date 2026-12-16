@@ -95,7 +95,7 @@ function CollectionCopy({
 }) {
     return (
         <div className="pt-3 text-[20px] italic leading-relaxed md:text-lg">
-            <p className="font-semibold">{title}</p>
+            <p className="font-normal">{title}</p>
             <p className="max-w-[20rem] font-normal not-italic text-[#69B3E7]">
                 {caption}
             </p>
