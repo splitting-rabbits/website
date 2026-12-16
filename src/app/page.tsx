@@ -95,6 +95,7 @@ type MobileHomeTileProps = {
     artworkWidth: number;
     artworkHeight: number;
     artworkWidthPercent: number;
+    imagePosition?: "center 80%";
 };
 
 function MobileHomeTile({
@@ -105,6 +106,7 @@ function MobileHomeTile({
     artworkWidth,
     artworkHeight,
     artworkWidthPercent,
+    imagePosition,
 }: MobileHomeTileProps) {
     return (
         <Link
@@ -119,6 +121,7 @@ function MobileHomeTile({
                 fill
                 sizes="calc(100vw - 1.5rem)"
                 className="object-cover transition-transform group-hover:scale-[1.02]"
+                style={imagePosition ? { objectPosition: imagePosition } : undefined}
             />
             <Image
                 src={artworkSrc}
@@ -162,7 +165,7 @@ export default function Home() {
                         alt="Splitting Rabbits Logo Overlay"
                         width={654}
                         height={654}
-                        className="h-auto max-h-[65%] w-[min(82vw,42rem)] object-contain"
+                        className="-translate-y-20 h-auto max-h-[65%] w-[min(82vw,42rem)] object-contain"
                         priority
                     />
                 </div>
@@ -216,6 +219,7 @@ export default function Home() {
                         artworkWidth={185}
                         artworkHeight={59}
                         artworkWidthPercent={55}
+                        imagePosition="center 80%"
                     />
                 </section>
 
