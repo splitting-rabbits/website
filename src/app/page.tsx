@@ -95,7 +95,7 @@ type MobileHomeTileProps = {
     artworkWidth: number;
     artworkHeight: number;
     artworkWidthPercent: number;
-    imagePosition?: "center 90%";
+    imagePosition?: "center 80%";
 };
 
 function MobileHomeTile({
