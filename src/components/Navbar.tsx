@@ -83,7 +83,7 @@ export function Navbar({ color }: NavbarProps) {
                                     pathname === "/" &&
                                     isHomeHeroVisible &&
                                     !isOpen
-                                        ? "bg-white"
+                                        ? "bg-[#69B3E7]"
                                         : "bg-black"
                                 }`}
                             />
