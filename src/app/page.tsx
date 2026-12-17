@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
 const dottedArt = `⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⠖⠒⠲⢤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠋⠀⣤⣤⠀⠀⢧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -95,7 +96,7 @@ type MobileHomeTileProps = {
     artworkWidth: number;
     artworkHeight: number;
     artworkWidthPercent: number;
-    imagePosition?: "center 80%";
+    imagePosition?: CSSProperties["objectPosition"];
 };
 
 function MobileHomeTile({
@@ -192,6 +193,7 @@ export default function Home() {
                         artworkWidth={250}
                         artworkHeight={78}
                         artworkWidthPercent={70}
+                        imagePosition="80% center"
                     />
                     <MobileHomeTile
                         href="/gallery"
@@ -256,7 +258,7 @@ export default function Home() {
                                 alt="Photo of three green couches"
                                 fill
                                 sizes="(min-width: 90rem) 55.5625rem, 61.74vw"
-                                className="object-cover transition-transform group-hover:scale-[1.02]"
+                                className="object-cover scale-[1.04] -translate-x-[1.5%] transition-transform group-hover:scale-[1.06]"
                             />
                         </div>
                     </Link>
