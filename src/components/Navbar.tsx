@@ -11,6 +11,7 @@ type NavbarProps = {
 
 export function Navbar({ color }: NavbarProps) {
     const pathname = usePathname();
+    const isPeoplePage = pathname === "/gallery/people";
     const [isOpen, setIsOpen] = useState(false);
     const [isHomeHeroVisible, setIsHomeHeroVisible] = useState(
         pathname === "/",
@@ -92,7 +93,11 @@ export function Navbar({ color }: NavbarProps) {
             </div>
             <div
                 className={`mx-auto hidden w-full max-w-6xl px-4 sm:px-6 ${
-                    color === "dark" ? "text-black" : "text-[#fff7dc]"
+                    isPeoplePage
+                        ? "text-[#69B3E7]"
+                        : color === "dark"
+                          ? "text-black"
+                          : "text-[#fff7dc]"
                 } md:block`}
             >
                 <nav
