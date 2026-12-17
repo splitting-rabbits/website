@@ -6,6 +6,7 @@ import {
 import { getSanityImageUrl } from "@/sanity/lib/client";
 import type { LiteratureImage, LiteraturePiece, LiteratureSection } from "@/sanity/lib/types";
 import { LiteratureShell } from "./LiteratureShell";
+import { ResponsivePoemText } from "./ResponsivePoemText";
 
 const pageColors: Record<string, string> = {
     butter: "#FFF1C7",
@@ -287,16 +288,15 @@ function PoemPage({ piece }: { piece: LiteraturePiece }) {
                                     <PieceMetadata piece={piece} className="mt-1" />
                                 </>
                             ) : null}
-                            <p
-                                className={`whitespace-pre-line text-[20px] leading-[35px] ${
+                            <ResponsivePoemText
+                                className={`whitespace-pre text-[20px] leading-[1.75] ${
                                     image ? "mt-8" : ""
                                 }`}
-                                style={{
-                                    textAlign: image ? "left" : piece.poemAlignment ?? "left",
-                                }}
-                            >
-                                {piece.poemText}
-                            </p>
+                                text={piece.poemText}
+                                textAlign={
+                                    image ? "left" : piece.poemAlignment ?? "left"
+                                }
+                            />
                         </div>
                     </section>
                 ) : null}
