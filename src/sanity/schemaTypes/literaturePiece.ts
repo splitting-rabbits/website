@@ -193,12 +193,12 @@ export const literaturePiece = defineType({
             title: "Page style",
             type: "string",
             group: "details",
-            description: "Choose the closest style. The writing and image fields will adjust to match.",
+            description: "Choose artwork for a full-width image with separately entered overlay text and no transcript; choose photo to show the transcript below the image.",
             options: {
                 list: [
                     { title: "Poem - text only", value: "poemText" },
-                    { title: "Poem - artwork with text", value: "poemArtwork" },
-                    { title: "Poem - photo with text", value: "poemPhoto" },
+                    { title: "Poem - artwork with separate overlay text (no transcript)", value: "poemArtwork" },
+                    { title: "Poem - photo with overlay and transcript below", value: "poemPhoto" },
                     { title: "Article with sections and images", value: "article" },
                 ],
                 layout: "radio",
@@ -279,9 +279,16 @@ export const literaturePiece = defineType({
             type: "text",
             rows: 8,
             group: "design",
-            description: "Optional. Use line breaks to control how the words appear.",
+            description: "Enter the poem separately from the image. Use line breaks to control how it appears over the artwork.",
             hidden: ({ document }) =>
                 document?.layout !== "poemArtwork" && document?.layout !== "poemPhoto",
+            validation: (rule) =>
+                rule.custom((value, context) =>
+                    context.document?.layout !== "poemArtwork" ||
+                    (typeof value === "string" && value.trim().length > 0)
+                        ? true
+                        : "Enter the poem text to display over the artwork.",
+                ),
         }),
         defineField({
             name: "overlayAlignment",
@@ -298,7 +305,7 @@ export const literaturePiece = defineType({
             },
             initialValue: "center",
             hidden: ({ document }) =>
-                document?.layout !== "poemArtwork" && document?.layout !== "poemPhoto",
+                document?.layout !== "poemPhoto",
         }),
         defineField({
             name: "overlayPosition",
@@ -315,7 +322,7 @@ export const literaturePiece = defineType({
             },
             initialValue: "center",
             hidden: ({ document }) =>
-                document?.layout !== "poemArtwork" && document?.layout !== "poemPhoto",
+                document?.layout !== "poemPhoto",
         }),
         defineField({
             name: "overlayTextColor",
@@ -333,7 +340,7 @@ export const literaturePiece = defineType({
             },
             initialValue: "white",
             hidden: ({ document }) =>
-                document?.layout !== "poemArtwork" && document?.layout !== "poemPhoto",
+                document?.layout !== "poemPhoto",
         }),
         imageField(
             "featureImage",
@@ -344,16 +351,18 @@ export const literaturePiece = defineType({
         ),
         defineField({
             name: "poemText",
-            title: "Poem text",
+            title: "Poem text / transcript",
             type: "text",
             rows: 18,
             group: "writing",
-            description: "Enter the complete poem. Line breaks are preserved.",
+            description: "Enter the complete poem for text-only pages, or the transcript shown below a photo. Artwork overlay text is entered separately under Design.",
             hidden: ({ document }) =>
-                document?.layout === "article",
+                document?.layout === "article" ||
+                document?.layout === "poemArtwork",
             validation: (rule) =>
                 rule.custom((value, context) =>
                     context.document?.layout === "article" ||
+                    context.document?.layout === "poemArtwork" ||
                     (typeof value === "string" && value.trim().length > 0)
                         ? true
                         : "Add the poem text before publishing.",
@@ -373,7 +382,10 @@ export const literaturePiece = defineType({
                 layout: "radio",
             },
             initialValue: "center",
-            hidden: ({ document }) => document?.layout === "article",
+            hidden: ({ document }) =>
+                document?.layout === "article" ||
+                document?.layout === "poemArtwork" ||
+                document?.layout === "poemPhoto",
         }),
         defineField({
             name: "subtitle",
