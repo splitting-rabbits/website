@@ -83,16 +83,16 @@ export default function Places() {
                             places
                         </p>
                     </div>
-                    <p className="places-caption mx-auto mt-0 max-w-[78.75rem] font-sans leading-[1.5] text-[#69B3E7] xl:absolute xl:left-[5.375rem] xl:top-[39.125rem] xl:mt-0">
+                    <p className="places-caption mx-auto mt-0 max-w-[78.75rem] font-sans leading-[1.5] text-[#69B3E7] xl:absolute xl:left-[5.375rem] xl:top-[37.5rem] xl:mt-0">
                         Arranged sunsets, landscapes, skies, and natural worlds.
                     </p>
                 </section>
 
                 <section
                     aria-label="Places collection photographs"
-                    className="mx-auto mt-9 w-[calc(100%-2rem)] max-w-[78.75rem] pb-[3.125rem] sm:w-[calc(100%-3rem)] xl:mt-0"
+                    className="mx-auto mt-9 w-[calc(100%-2rem)] max-w-[90rem] pb-[3.125rem] sm:w-[calc(100%-3rem)] lg:w-[calc(100%-4rem)] xl:mt-[-2rem] xl:w-full"
                 >
-                    <div className="relative hidden aspect-[1260/962] w-full xl:block">
+                    <div className="relative hidden aspect-[1260/962] w-full xl:ml-[5.375rem] xl:block xl:w-[calc(100%-10.75rem)] xl:max-w-[78.75rem]">
                         {photos.map((photo, index) => (
                             <PeopleFlipCard
                                 key={index + 1}
