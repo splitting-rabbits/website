@@ -385,51 +385,27 @@ export default function Things() {
                         height={1456}
                         aria-hidden="true"
                         sizes="(min-width: 1280px) 1073px, 100vw"
-                        className="pointer-events-none absolute left-0 top-[clamp(17rem,22.22vw,20rem)] z-0 h-auto w-[min(100%,67.0625rem)] max-lg:hidden"
+                        className="pointer-events-none absolute left-0 top-[clamp(17rem,24vw,20rem)] z-0 h-auto w-[min(100%,67.0625rem)] max-lg:hidden"
                     />
 
-                    <div
+                    <Image
+                        src="/elements/flower_1.png"
+                        alt=""
+                        width={468}
+                        height={1265}
                         aria-hidden="true"
-                        className="pointer-events-none absolute right-[-1.5rem] top-[4.5rem] z-[1] h-auto aspect-[448/1245] w-[6.5rem] overflow-hidden sm:right-[-2rem] sm:w-40 xl:left-[calc(66.67%+19px)] xl:right-auto xl:top-[159px] xl:h-[1245px] xl:w-[448px]"
-                    >
-                        <Image
-                            src="/photos/things/flowers-dried.png"
-                            alt=""
-                            width={2560}
-                            height={1440}
-                            sizes="(min-width: 1280px) 2440px, (min-width: 640px) 872px, 566px"
-                            className="absolute max-w-none"
-                            style={{
-                                height: "110.18%",
-                                left: "-188.72%",
-                                objectFit: "fill",
-                                position: "absolute",
-                                top: "-5.97%",
-                                width: "544.68%",
-                            }}
-                        />
-                    </div>
-                    <div
+                        sizes="(min-width: 1280px) 480px, (min-width: 640px) 176px, 112px"
+                        className="pointer-events-none absolute right-[-1.5rem] top-[4.5rem] z-[1] h-auto w-28 max-w-none sm:right-[-2rem] sm:w-44 xl:left-[calc(66.67%+19px)] xl:right-auto xl:top-[159px] xl:w-[480px]"
+                    />
+                    <Image
+                        src="/elements/flower_2.png"
+                        alt=""
+                        width={323}
+                        height={1343}
                         aria-hidden="true"
-                        className="pointer-events-none absolute left-[-1.5rem] top-[19rem] z-[1] h-auto aspect-[303/1323] w-[6rem] overflow-hidden sm:left-4 sm:top-[22rem] sm:w-32 xl:left-[calc(8.33%+115px)] xl:top-[550px] xl:h-[1323px] xl:w-[303px]"
-                    >
-                        <Image
-                            src="/photos/things/flowers-dried.png"
-                            alt=""
-                            width={2560}
-                            height={1440}
-                            sizes="(min-width: 1280px) 2560px, (min-width: 640px) 1082px, 811px"
-                            className="absolute max-w-none"
-                            style={{
-                                height: "108.84%",
-                                left: "-567%",
-                                objectFit: "fill",
-                                position: "absolute",
-                                top: "-6.8%",
-                                width: "844.88%",
-                            }}
-                        />
-                    </div>
+                        sizes="(min-width: 1280px) 328px, (min-width: 640px) 140px, 104px"
+                        className="pointer-events-none absolute left-[-1.5rem] top-[19rem] z-[1] h-auto w-[6.5rem] max-w-none sm:left-4 sm:top-[22rem] sm:w-[8.75rem] xl:left-[calc(8.33%+115px)] xl:top-[550px] xl:w-[328px]"
+                    />
 
                     <div className="relative z-10 mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:hidden">
                         {photos.map((photo) => (
@@ -444,7 +420,6 @@ export default function Things() {
                                 imageStyle={photo.imageStyle}
                                 backContentClassName="things-card-copy"
                                 backContentStyle={{
-                                    height: "146px",
                                     marginTop: "0.5rem",
                                     width: `min(100%, ${photo.copyWidth}px)`,
                                 }}
@@ -470,7 +445,6 @@ export default function Things() {
                                 imageStyle={photo.imageStyle}
                                 backContentClassName="things-card-copy"
                                 backContentStyle={{
-                                    height: "146px",
                                     marginTop: `${photo.copyTop}px`,
                                     width: `min(100%, ${photo.copyWidth}px)`,
                                 }}

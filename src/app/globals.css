@@ -138,10 +138,10 @@ body {
 
 .things-card-copy {
     box-sizing: border-box;
-    flex: 0 0 146px;
     gap: 4px;
-    height: 146px;
+    height: auto;
     justify-content: center;
+    min-height: 146px;
     margin-top: 0.5rem;
     max-width: 100%;
     padding: 0 0.5rem;
