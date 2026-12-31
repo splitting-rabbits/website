@@ -126,6 +126,18 @@ body {
     line-height: 1.25;
 }
 
+.places-caption {
+    --places-caption-font-size: clamp(0.6667rem, 3.333vw, 0.8125rem);
+    font-size: var(--places-caption-font-size);
+    white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+    .places-caption {
+        --places-caption-font-size: clamp(0.8125rem, calc(1.25vw + 5px), 1.3125rem);
+    }
+}
+
 .base-text {
     width: 100%;
     max-width: 42.5rem;
