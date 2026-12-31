@@ -1,6 +1,11 @@
 import { createClient, groq } from "next-sanity";
 import { createImageUrlBuilder } from "@sanity/image-url";
-import type { LiteratureCategory, LiteratureImage, LiteraturePiece } from "./types";
+import type {
+    FilmographyArticle,
+    LiteratureCategory,
+    LiteratureImage,
+    LiteraturePiece,
+} from "./types";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
@@ -66,6 +71,28 @@ const literatureFields = groq`
     }
 `;
 
+const filmographyArticleFields = groq`
+    _id,
+    title,
+    "slug": slug.current,
+    author,
+    publishedAt,
+    subtitle,
+    theme,
+    headerBackground,
+    headerTextColor,
+    headerImage{_type, asset, alt, crop, hotspot, "dimensions": asset->metadata.dimensions{width, height}},
+    featureImage{_type, asset, alt, crop, hotspot, "dimensions": asset->metadata.dimensions{width, height}},
+    articleSections[]{
+        _key,
+        heading,
+        text,
+        image{_type, asset, alt, crop, hotspot, "dimensions": asset->metadata.dimensions{width, height}},
+        caption,
+        imagePlacement
+    }
+`;
+
 const literatureListQuery = groq`
     *[
         _type == "literaturePiece" &&
@@ -83,6 +110,24 @@ const literaturePieceQuery = groq`
         slug.current == $slug
     ][0] {
         ${literatureFields}
+    }
+`;
+
+const filmographyArticlesQuery = groq`
+    *[
+        _type == "filmographyArticle" &&
+        defined(slug.current)
+    ] | order(publishedAt desc, title asc) {
+        ${filmographyArticleFields}
+    }
+`;
+
+const filmographyArticleQuery = groq`
+    *[
+        _type == "filmographyArticle" &&
+        slug.current == $slug
+    ][0] {
+        ${filmographyArticleFields}
     }
 `;
 
@@ -107,6 +152,28 @@ export async function getLiteraturePiece(
     return sanityClient.fetch<LiteraturePiece | null>(
         literaturePieceQuery,
         { category, slug },
+        { next: { revalidate: 60 } },
+    );
+}
+
+export async function getFilmographyArticles(): Promise<FilmographyArticle[]> {
+    if (!sanityClient) return [];
+
+    return sanityClient.fetch<FilmographyArticle[]>(
+        filmographyArticlesQuery,
+        {},
+        { next: { revalidate: 60 } },
+    );
+}
+
+export async function getFilmographyArticle(
+    slug: string,
+): Promise<FilmographyArticle | null> {
+    if (!sanityClient) return null;
+
+    return sanityClient.fetch<FilmographyArticle | null>(
+        filmographyArticleQuery,
+        { slug },
         { next: { revalidate: 60 } },
     );
 }

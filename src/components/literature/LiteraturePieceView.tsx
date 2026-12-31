@@ -4,7 +4,12 @@ import {
     type PortableTextComponents,
 } from "@portabletext/react";
 import { getSanityImageUrl } from "@/sanity/lib/client";
-import type { LiteratureImage, LiteraturePiece, LiteratureSection } from "@/sanity/lib/types";
+import type {
+    LiteratureArticleContent,
+    LiteratureImage,
+    LiteraturePiece,
+    LiteratureSection,
+} from "@/sanity/lib/types";
 import { LiteratureShell } from "./LiteratureShell";
 import { ResponsivePoemText } from "./ResponsivePoemText";
 
@@ -71,7 +76,7 @@ function PieceMetadata({
     className = "",
     dateColor = "#69B3E7",
 }: {
-    piece: LiteraturePiece;
+    piece: Pick<LiteraturePiece, "author" | "publishedAt">;
     className?: string;
     dateColor?: string;
 }) {
@@ -94,7 +99,10 @@ function PieceHeading({
     className = "",
     metadataColor,
 }: {
-    piece: LiteraturePiece;
+    piece: Pick<
+        LiteraturePiece,
+        "title" | "subtitle" | "author" | "publishedAt"
+    >;
     className?: string;
     metadataColor?: string;
 }) {
@@ -360,7 +368,7 @@ function PoemPage({ piece }: { piece: LiteraturePiece }) {
     );
 }
 
-function ArticlePage({ piece }: { piece: LiteraturePiece }) {
+export function ArticlePage({ piece }: { piece: LiteratureArticleContent }) {
     const headerImageUrl = piece.headerImage
         ? getSanityImageUrl(piece.headerImage, 1800)
         : undefined;
@@ -370,7 +378,10 @@ function ArticlePage({ piece }: { piece: LiteraturePiece }) {
     const textColor = piece.headerTextColor === "white" ? "#FFFFFF" : "#000000";
 
     return (
-        <LiteratureShell backgroundColor={getColor(pageColors, piece.theme, "#FFF1C7")}>
+        <LiteratureShell
+            backgroundColor={getColor(pageColors, piece.theme, "#FFF1C7")}
+            headerColor={piece.headerTextColor === "white" ? "light" : "dark"}
+        >
             <main className="min-h-[65vh] pb-20 text-black">
                 <header
                     className="relative isolate overflow-hidden px-6 pb-10 pt-[clamp(8rem,10.7vw,9.625rem)]"

@@ -1,3 +1,4 @@
 import { literaturePiece, literatureSection } from "./literaturePiece";
+import { filmographyArticle } from "./filmographyArticle";
 
-export { literaturePiece, literatureSection };
+export { filmographyArticle, literaturePiece, literatureSection };

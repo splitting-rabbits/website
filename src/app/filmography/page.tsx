@@ -1,8 +1,12 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import Image from "next/image";
+import Link from "next/link";
+import { getFilmographyArticles } from "@/sanity/lib/client";
 
-export default function Filmography() {
+export default async function Filmography() {
+    const articles = await getFilmographyArticles();
+
     return (
         <div className="relative min-h-screen">
             <Header position="top" color="dark" />
@@ -170,12 +174,16 @@ export default function Filmography() {
                         select works
                     </p>
                     <div className="mt-6 space-y-3 text-lg leading-relaxed sm:text-xl">
-                        <p>
-                            Into <em>You Can Take It With You</em> ⇒
-                        </p>
-                        <p>
-                            Into <em>Heart Spark Dollar Sign</em> ⇒
-                        </p>
+                        {articles.map((article) => (
+                            <p key={article._id}>
+                                <Link
+                                    href={`/filmography/read-more/${article.slug}`}
+                                    className="transition-colors hover:text-[#174D79] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174D79]"
+                                >
+                                    Into <em>{article.title}</em> ⇒
+                                </Link>
+                            </p>
+                        ))}
                     </div>
                 </section>
             </main>
