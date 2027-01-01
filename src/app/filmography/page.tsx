@@ -2,10 +2,17 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import Image from "next/image";
 import Link from "next/link";
-import { getFilmographyArticles } from "@/sanity/lib/client";
+import {
+    getFilmographyArticles,
+    getFilmographyEntries,
+    getSanityImageUrl,
+} from "@/sanity/lib/client";
 
 export default async function Filmography() {
-    const articles = await getFilmographyArticles();
+    const [articles, entries] = await Promise.all([
+        getFilmographyArticles(),
+        getFilmographyEntries(),
+    ]);
 
     return (
         <div className="relative min-h-screen">
@@ -161,6 +168,31 @@ export default async function Filmography() {
                         <h3 className="poster-card-title">Return to the Lake</h3>
                         <p className="poster-card-description">It&apos;s calling me again.</p>
                     </a>
+                    {entries.map((entry) => {
+                        const thumbnailUrl = getSanityImageUrl(
+                            entry.thumbnail,
+                            480,
+                        );
+                        if (!thumbnailUrl) return null;
+
+                        return (
+                            <a
+                                key={entry._id}
+                                className="poster-card"
+                                href={entry.youtubeUrl}
+                            >
+                                <Image
+                                    className="poster-card-media"
+                                    src={thumbnailUrl}
+                                    alt={entry.thumbnail.alt ?? `${entry.title} thumbnail`}
+                                    width={375}
+                                    height={555}
+                                />
+                                <h3 className="poster-card-title">{entry.title}</h3>
+                                <p className="poster-card-description">{entry.caption}</p>
+                            </a>
+                        );
+                    })}
                 </div>
                 <section
                     className="relative z-10 mx-auto mt-12 w-full max-w-6xl"

@@ -2,6 +2,7 @@ import { createClient, groq } from "next-sanity";
 import { createImageUrlBuilder } from "@sanity/image-url";
 import type {
     FilmographyArticle,
+    FilmographyEntry,
     LiteratureCategory,
     LiteratureImage,
     LiteraturePiece,
@@ -93,6 +94,14 @@ const filmographyArticleFields = groq`
     }
 `;
 
+const filmographyEntryFields = groq`
+    _id,
+    title,
+    thumbnail{_type, asset, alt, crop, hotspot, "dimensions": asset->metadata.dimensions{width, height}},
+    youtubeUrl,
+    caption
+`;
+
 const literatureListQuery = groq`
     *[
         _type == "literaturePiece" &&
@@ -119,6 +128,18 @@ const filmographyArticlesQuery = groq`
         defined(slug.current)
     ] | order(publishedAt desc, title asc) {
         ${filmographyArticleFields}
+    }
+`;
+
+const filmographyEntriesQuery = groq`
+    *[
+        _type == "filmographyEntry" &&
+        defined(title) &&
+        defined(thumbnail.asset) &&
+        defined(youtubeUrl) &&
+        defined(caption)
+    ] | order(_createdAt desc) {
+        ${filmographyEntryFields}
     }
 `;
 
@@ -161,6 +182,16 @@ export async function getFilmographyArticles(): Promise<FilmographyArticle[]> {
 
     return sanityClient.fetch<FilmographyArticle[]>(
         filmographyArticlesQuery,
+        {},
+        { next: { revalidate: 60 } },
+    );
+}
+
+export async function getFilmographyEntries(): Promise<FilmographyEntry[]> {
+    if (!sanityClient) return [];
+
+    return sanityClient.fetch<FilmographyEntry[]>(
+        filmographyEntriesQuery,
         {},
         { next: { revalidate: 60 } },
     );
