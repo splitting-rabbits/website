@@ -4,6 +4,7 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import {
     filmographyArticle,
+    filmographyEntry,
     literaturePiece,
     literatureSection,
 } from "./src/sanity/schemaTypes";
@@ -16,12 +17,18 @@ export default defineConfig({
     dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
     plugins: [structureTool()],
     schema: {
-        types: [literaturePiece, literatureSection, filmographyArticle],
+        types: [
+            literaturePiece,
+            literatureSection,
+            filmographyArticle,
+            filmographyEntry,
+        ],
         templates: (previous) => [
             ...previous.filter(
                 (template) =>
                     template.id !== "literaturePiece" &&
-                    template.id !== "filmographyArticle",
+                    template.id !== "filmographyArticle" &&
+                    template.id !== "filmographyEntry",
             ),
             {
                 id: "poetry",
@@ -39,6 +46,12 @@ export default defineConfig({
                 id: "filmographyArticle",
                 title: "Filmography article",
                 schemaType: "filmographyArticle",
+                value: {},
+            },
+            {
+                id: "filmographyEntry",
+                title: "Filmography entry",
+                schemaType: "filmographyEntry",
                 value: {},
             },
         ],

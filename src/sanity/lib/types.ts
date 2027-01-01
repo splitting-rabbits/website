@@ -62,3 +62,11 @@ export type FilmographyArticle = LiteratureArticleContent & {
     _id: string;
     slug: string;
 };
+
+export type FilmographyEntry = {
+    _id: string;
+    title: string;
+    thumbnail: LiteratureImage;
+    youtubeUrl: string;
+    caption: string;
+};
