@@ -25,7 +25,7 @@ export default function Gallery() {
                         alt="collage of awesome and eclectic photos"
                         width={1326}
                         height={884}
-                        className="h-auto w-full sm:mt-4 xl:absolute xl:left-1/2 xl:top-[-7.25rem] xl:mt-0 xl:w-[calc(100%+5rem)] xl:max-w-[85rem] xl:-translate-x-1/2"
+                        className="h-auto w-full -mt-8 md:mt-[-6rem] sm:mt-4 xl:absolute xl:left-1/2 xl:top-[-7.25rem] xl:mt-0 xl:w-[calc(100%+5rem)] xl:max-w-[85rem] xl:-translate-x-1/2"
                     />
                 </section>
                 <section
