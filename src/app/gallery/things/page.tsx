@@ -395,7 +395,7 @@ export default function Things() {
                         height={1265}
                         aria-hidden="true"
                         sizes="(min-width: 1280px) 480px, (min-width: 640px) 176px, 112px"
-                        className="pointer-events-none absolute right-[-1.5rem] top-[4.5rem] z-[1] h-auto w-28 max-w-none sm:right-[-2rem] sm:w-44 xl:left-[calc(66.67%+19px)] xl:right-auto xl:top-[159px] xl:w-[480px]"
+                        className="pointer-events-none absolute right-[1rem] top-[5.5rem] z-[1] h-auto w-28 max-w-none sm:right-[-2rem] sm:w-44 xl:left-[calc(66.67%+19px)] xl:right-auto xl:top-[159px] xl:w-[480px]"
                     />
                     <Image
                         src="/elements/flower_2.png"
@@ -404,7 +404,7 @@ export default function Things() {
                         height={1343}
                         aria-hidden="true"
                         sizes="(min-width: 1280px) 328px, (min-width: 640px) 140px, 104px"
-                        className="pointer-events-none absolute left-[-1.5rem] top-[19rem] z-[1] h-auto w-[6.5rem] max-w-none sm:left-4 sm:top-[22rem] sm:w-[8.75rem] xl:left-[calc(8.33%+115px)] xl:top-[550px] xl:w-[328px]"
+                        className="pointer-events-none absolute left-[12rem] top-[4rem] z-[1] h-auto w-[6.5rem] max-w-none sm:left-4 sm:top-[22rem] sm:w-[8.75rem] xl:left-[calc(8.33%+115px)] xl:top-[550px] xl:w-[328px]"
                     />
 
                     <div className="relative z-10 mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:hidden">
