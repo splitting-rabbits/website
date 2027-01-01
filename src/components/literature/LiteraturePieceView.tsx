@@ -265,7 +265,7 @@ function PoemPage({ piece }: { piece: LiteraturePiece }) {
                 className={`min-h-[65vh] text-black ${
                     isArtworkPage
                         ? ""
-                        : "pb-20 pt-[clamp(8rem,10.7vw,9.625rem)]"
+                        : "pb-8 pt-[clamp(8rem,10.7vw,9.625rem)]"
                 }`}
             >
                 {(!isArtworkPage || !imageUrl || !image) && (
@@ -382,7 +382,7 @@ export function ArticlePage({ piece }: { piece: LiteratureArticleContent }) {
             backgroundColor={getColor(pageColors, piece.theme, "#FFF1C7")}
             headerColor={piece.headerTextColor === "white" ? "light" : "dark"}
         >
-            <main className="min-h-[65vh] pb-20 text-black">
+            <main className="min-h-[65vh] pb-8 text-black">
                 <header
                     className="relative isolate overflow-hidden px-6 pb-10 pt-[clamp(8rem,10.7vw,9.625rem)]"
                     style={{

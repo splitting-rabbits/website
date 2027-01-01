@@ -15,7 +15,7 @@ export function LiteratureShell({
         <div className="relative min-h-screen" style={{ backgroundColor }}>
             <Header position="top" color={headerColor} />
             {children}
-            <Footer />
+            <Footer backgroundColor={backgroundColor} />
         </div>
     );
 }

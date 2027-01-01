@@ -2,16 +2,21 @@ import Image from "next/image";
 
 type FooterProps = {
     position?: "static" | "bottom";
+    backgroundColor?: string;
 };
 
-export function Footer({ position = "static" }: FooterProps) {
+export function Footer({
+    position = "static",
+    backgroundColor = "#FFF1C7",
+}: FooterProps) {
     return (
         <footer
-            className={`bg-[#FFF1C7] ${
+            className={`${
                 position === "bottom"
                     ? "absolute inset-x-0 bottom-0"
                     : "relative"
             }`}
+            style={{ backgroundColor }}
         >
             <div className="mx-auto flex min-h-36 w-full max-w-[90rem] items-center justify-between gap-0 px-[clamp(0.375rem,4vw,1.5rem)] py-5 md:gap-6 md:px-6 lg:px-8 xl:min-h-36 xl:gap-0 xl:py-0 xl:pl-[2.3125rem] xl:pr-[4.25rem]">
                 <div className="ml-[20px] relative h-[clamp(3.25rem,13.6vw,4.5rem)] w-[clamp(4.3125rem,18vw,7rem)] shrink-0 md:aspect-[231/130] md:h-auto md:w-40 xl:w-[14.4375rem]">
