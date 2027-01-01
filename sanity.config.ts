@@ -2,19 +2,27 @@
 
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
-import { literaturePiece, literatureSection } from "./src/sanity/schemaTypes";
+import {
+    filmographyArticle,
+    literaturePiece,
+    literatureSection,
+} from "./src/sanity/schemaTypes";
 
 export default defineConfig({
     name: "splitting-rabbits",
-    title: "Splitting Rabbits Literature",
+    title: "Splitting Rabbits Content",
     basePath: "/studio",
     projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
     dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
     plugins: [structureTool()],
     schema: {
-        types: [literaturePiece, literatureSection],
+        types: [literaturePiece, literatureSection, filmographyArticle],
         templates: (previous) => [
-            ...previous.filter((template) => template.id !== "literaturePiece"),
+            ...previous.filter(
+                (template) =>
+                    template.id !== "literaturePiece" &&
+                    template.id !== "filmographyArticle",
+            ),
             {
                 id: "poetry",
                 title: "Poem",
@@ -26,6 +34,12 @@ export default defineConfig({
                 title: "Article",
                 schemaType: "literaturePiece",
                 value: { category: "articles", layout: "article" },
+            },
+            {
+                id: "filmographyArticle",
+                title: "Filmography article",
+                schemaType: "filmographyArticle",
+                value: {},
             },
         ],
     },

@@ -84,7 +84,9 @@ export function Navbar({ color }: NavbarProps) {
                                     isHomeHeroVisible &&
                                     !isOpen
                                         ? "bg-[#69B3E7]"
-                                        : "bg-black"
+                                            : color === "light" && !isOpen
+                                              ? "bg-[#fff7dc]"
+                                              : "bg-black"
                                 }`}
                             />
                         ))}

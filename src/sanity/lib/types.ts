@@ -43,3 +43,22 @@ export type LiteraturePiece = {
     overlayTextColor?: "black" | "white" | "blue" | "orange";
     articleSections?: LiteratureSection[];
 };
+
+export type LiteratureArticleContent = Pick<
+    LiteraturePiece,
+    | "title"
+    | "author"
+    | "publishedAt"
+    | "subtitle"
+    | "theme"
+    | "headerBackground"
+    | "headerTextColor"
+    | "headerImage"
+    | "featureImage"
+    | "articleSections"
+>;
+
+export type FilmographyArticle = LiteratureArticleContent & {
+    _id: string;
+    slug: string;
+};

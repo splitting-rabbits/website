@@ -4,7 +4,12 @@ import {
     type PortableTextComponents,
 } from "@portabletext/react";
 import { getSanityImageUrl } from "@/sanity/lib/client";
-import type { LiteratureImage, LiteraturePiece, LiteratureSection } from "@/sanity/lib/types";
+import type {
+    LiteratureArticleContent,
+    LiteratureImage,
+    LiteraturePiece,
+    LiteratureSection,
+} from "@/sanity/lib/types";
 import { LiteratureShell } from "./LiteratureShell";
 import { ResponsivePoemText } from "./ResponsivePoemText";
 
@@ -69,9 +74,11 @@ function PublishedDate({ date }: { date?: string }) {
 function PieceMetadata({
     piece,
     className = "",
+    dateColor = "#69B3E7",
 }: {
-    piece: LiteraturePiece;
+    piece: Pick<LiteraturePiece, "author" | "publishedAt">;
     className?: string;
+    dateColor?: string;
 }) {
     if (!piece.author && !piece.publishedAt) return null;
 
@@ -79,7 +86,7 @@ function PieceMetadata({
         <div className={`flex flex-col gap-1 text-[20px] leading-[1.5] ${className}`}>
             {piece.author ? <p>by {piece.author}</p> : null}
             {piece.publishedAt ? (
-                <p className="text-[#69B3E7]">
+                <p style={{ color: dateColor }}>
                     written <PublishedDate date={piece.publishedAt} />
                 </p>
             ) : null}
@@ -90,9 +97,14 @@ function PieceMetadata({
 function PieceHeading({
     piece,
     className = "",
+    metadataColor,
 }: {
-    piece: LiteraturePiece;
+    piece: Pick<
+        LiteraturePiece,
+        "title" | "subtitle" | "author" | "publishedAt"
+    >;
     className?: string;
+    metadataColor?: string;
 }) {
     return (
         <header className={className}>
@@ -102,7 +114,11 @@ function PieceHeading({
             {piece.subtitle ? (
                 <p className="mt-2 text-[20px] leading-[1.5]">{piece.subtitle}</p>
             ) : null}
-            <PieceMetadata piece={piece} className="mt-1.5" />
+            <PieceMetadata
+                piece={piece}
+                className="mt-1.5"
+                dateColor={metadataColor}
+            />
         </header>
     );
 }
@@ -219,14 +235,19 @@ function ArticleSection({ section }: { section: LiteratureSection }) {
 }
 
 function PoemPage({ piece }: { piece: LiteraturePiece }) {
+    const isArtworkPage = piece.layout === "poemArtwork";
     const image =
-        piece.layout === "poemArtwork" ? piece.artwork : piece.featureImage;
+        isArtworkPage ? piece.artwork : piece.featureImage;
     const imageUrl = image
         ? getSanityImageUrl(image, getImageDisplayWidth(image))
         : undefined;
     const overlayStyle = {
-        color: getColor(overlayColors, piece.overlayTextColor, "#FFFFFF"),
-        textAlign: piece.overlayAlignment ?? "center",
+        color: isArtworkPage
+            ? "#FFF1C7"
+            : getColor(overlayColors, piece.overlayTextColor, "#FFFFFF"),
+        textAlign: isArtworkPage
+            ? "left"
+            : piece.overlayAlignment ?? "center",
     } as const;
     const overlayPosition =
         piece.overlayPosition === "top"
@@ -236,41 +257,83 @@ function PoemPage({ piece }: { piece: LiteraturePiece }) {
               : "items-center";
 
     return (
-        <LiteratureShell backgroundColor={getColor(pageColors, piece.theme, "#FFF1C7")}>
-            <main className="min-h-[65vh] pb-20 pt-[clamp(8rem,10.7vw,9.625rem)] text-black">
-                <PieceHeading
-                    piece={piece}
-                    className="mx-auto w-[calc(100%-3rem)] max-w-[1279px]"
-                />
+        <LiteratureShell
+            backgroundColor={getColor(pageColors, piece.theme, "#FFF1C7")}
+            headerColor={isArtworkPage ? "light" : "dark"}
+        >
+            <main
+                className={`min-h-[65vh] text-black ${
+                    isArtworkPage
+                        ? ""
+                        : "pb-8 pt-[clamp(8rem,10.7vw,9.625rem)]"
+                }`}
+            >
+                {(!isArtworkPage || !imageUrl || !image) && (
+                    <PieceHeading
+                        piece={piece}
+                        className="mx-auto w-[calc(100%-3rem)] max-w-[1279px]"
+                    />
+                )}
 
                 {imageUrl && image ? (
                     <figure
-                        className="relative mx-auto mt-6 w-[calc(100%-3rem)] max-w-[1279px] overflow-hidden"
-                        style={{
-                            aspectRatio: getImageAspectRatio(image),
-                            maxWidth: getImageDisplayWidth(image),
-                        }}
+                        className={
+                            isArtworkPage
+                                ? "relative aspect-[3/2] min-h-[42rem] w-full overflow-hidden sm:min-h-[44rem] xl:min-h-0"
+                                : "relative mx-auto mt-6 w-[calc(100%-3rem)] max-w-[1279px] overflow-hidden"
+                        }
+                        style={
+                            isArtworkPage
+                                ? { aspectRatio: getImageAspectRatio(image) }
+                                : {
+                                      aspectRatio: getImageAspectRatio(image),
+                                      maxWidth: getImageDisplayWidth(image),
+                                  }
+                        }
                     >
                         <SanityImage
                             image={image}
-                            sizes={`(max-width: ${getImageDisplayWidth(image)}px) calc(100vw - 3rem), ${getImageDisplayWidth(image)}px`}
+                            sizes={
+                                isArtworkPage
+                                    ? "100vw"
+                                    : `(max-width: ${getImageDisplayWidth(image)}px) calc(100vw - 3rem), ${getImageDisplayWidth(image)}px`
+                            }
                             loading="eager"
                             width={getImageDisplayWidth(image)}
                         />
+                        {isArtworkPage ? (
+                            <PieceHeading
+                                piece={piece}
+                                metadataColor="#FFF1C7"
+                                className="absolute left-[clamp(1.5rem,5.38vw,5.0625rem)] top-[clamp(6rem,10.2vw,9.625rem)] z-10 w-[calc(100%-3rem)] max-w-[24rem] text-[#FFF1C7]"
+                            />
+                        ) : null}
                         {piece.overlayText ? (
                             <div
-                                className={`absolute inset-0 flex justify-center px-6 ${overlayPosition}`}
+                                className={
+                                    isArtworkPage
+                                        ? "absolute bottom-[4%] left-[20%] top-[31.8%] flex w-[min(75vw,24rem)] items-start sm:w-[min(50vw,24rem)]"
+                                        : `absolute inset-0 flex justify-center px-6 ${overlayPosition}`
+                                }
                                 style={overlayStyle}
                             >
-                                <p className="whitespace-pre-line text-[20px] leading-[1.75] drop-shadow">
-                                    {piece.overlayText}
-                                </p>
+                                <ResponsivePoemText
+                                    className={`w-full whitespace-pre-line text-[20px] drop-shadow ${
+                                        isArtworkPage
+                                            ? "leading-[1.4] sm:leading-[1.75]"
+                                            : "leading-[1.75]"
+                                    }`}
+                                    text={piece.overlayText}
+                                    textAlign={isArtworkPage ? "left" : piece.overlayAlignment ?? "center"}
+                                    fitToParentHeight
+                                    outlined={isArtworkPage}
+                                />
                             </div>
                         ) : null}
                     </figure>
                 ) : null}
 
-                {piece.poemText ? (
+                {!isArtworkPage && piece.poemText ? (
                     <section
                         className={`mx-auto w-[calc(100%-3rem)] max-w-[1279px] ${
                             image ? "mt-[72px]" : "mt-12"
@@ -305,7 +368,7 @@ function PoemPage({ piece }: { piece: LiteraturePiece }) {
     );
 }
 
-function ArticlePage({ piece }: { piece: LiteraturePiece }) {
+export function ArticlePage({ piece }: { piece: LiteratureArticleContent }) {
     const headerImageUrl = piece.headerImage
         ? getSanityImageUrl(piece.headerImage, 1800)
         : undefined;
@@ -315,8 +378,11 @@ function ArticlePage({ piece }: { piece: LiteraturePiece }) {
     const textColor = piece.headerTextColor === "white" ? "#FFFFFF" : "#000000";
 
     return (
-        <LiteratureShell backgroundColor={getColor(pageColors, piece.theme, "#FFF1C7")}>
-            <main className="min-h-[65vh] pb-20 text-black">
+        <LiteratureShell
+            backgroundColor={getColor(pageColors, piece.theme, "#FFF1C7")}
+            headerColor={piece.headerTextColor === "white" ? "light" : "dark"}
+        >
+            <main className="min-h-[65vh] pb-8 text-black">
                 <header
                     className="relative isolate overflow-hidden px-6 pb-10 pt-[clamp(8rem,10.7vw,9.625rem)]"
                     style={{

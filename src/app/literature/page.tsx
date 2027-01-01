@@ -93,7 +93,15 @@ export default async function Literature() {
                                 <span id="magazines-heading">Magazines</span>
                             </SectionHeading>
                             <p className="mt-6 text-base leading-[1.5] md:text-[20px]">
-                                Come back soon!
+                                <a
+                                    href="https://www.instagram.com/p/Dg9EkVAB94G/?dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="transition-colors hover:text-[#174D79] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174D79]"
+                                >
+                                    Applications for Issue One are Open! 
+                                    Learn more here <ArrowIcon />
+                                </a>
                             </p>
                         </section>
 
